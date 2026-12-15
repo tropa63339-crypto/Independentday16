@@ -32,16 +32,3 @@ h1 span{color:var(--gold)}
 .card .go{color:var(--gold);font-weight:800}
 .foot{margin-top:36px;text-align:center;color:rgba(186,230,253,.7);font-size:.9rem}
 @media (max-width:820px){.hero{grid-template-columns:1fr}}
-/* scenario */
-.doc{background:var(--cream);color:#14284B;border:2px solid var(--gold2);border-radius:20px;padding:34px clamp(18px,4vw,48px);line-height:1.6;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-.doc h1{color:#14284B;font-size:clamp(1.6rem,3vw,2.2rem)}
-.doc h2{margin:30px 0 10px;padding-bottom:6px;border-bottom:2px solid rgba(212,175,55,.6);font-size:1.4rem}
-.doc h3{margin:22px 0 8px;color:#0B6E86;font-size:1.12rem}
-.doc p{margin:8px 0}
-.doc ul{margin:8px 0 8px 22px}
-.doc li{margin:4px 0}
-.doc table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.95rem}
-.doc th,.doc td{border:1px solid rgba(20,40,75,.2);padding:8px 10px;text-align:left;vertical-align:top}
-.doc th{background:#F5E2A8}
-.doc strong{color:#0D2B52}
-@media print{body{background:#fff}.topnav,.strip,.noprint{display:none}.doc{border:none;box-shadow:none;padding:0}}
