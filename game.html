@@ -1,0 +1,2327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>16 Желтоқсан — День Независимости РК | Интеллектуальная игра «Своя игра»</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Шрифты с полной поддержкой кириллицы и казахского алфавита -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            kzNavy: '#071A33',
+            kzBlue: '#0D2B52',
+            kzSky: '#00AFCA',
+            kzGold: '#F5C542',
+            kzGoldDeep: '#D4AF37',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'Inter', 'sans-serif'],
+            sans: ['Inter', 'Montserrat', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --kz-navy: #071A33;
+      --kz-blue: #0D2B52;
+      --kz-sky: #00AFCA;
+      --kz-gold: #F5C542;
+      --kz-gold-deep: #D4AF37;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Montserrat', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #123B6E 0%, #0D2B52 40%, #071A33 100%);
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+    }
+
+    /* Деликатное фоновое свечение */
+    .bg-festive-glow {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(0, 175, 202, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(245, 197, 66, 0.11) 0%, transparent 46%);
+    }
+
+    /* Фоновый SVG-орнамент низкой прозрачности */
+    .bg-ornament-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.055;
+    }
+
+    /* Ячейки игрового табло */
+    .board-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(16, 56, 104, 0.94) 0%, rgba(7, 26, 51, 0.97) 100%);
+      border: 2px solid rgba(0, 175, 202, 0.45);
+      box-shadow: 0 8px 22px rgba(2, 10, 24, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .board-card:hover:not(:disabled) {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #F5C542;
+      background: linear-gradient(155deg, rgba(0, 175, 202, 0.35) 0%, rgba(13, 43, 82, 0.96) 100%);
+      box-shadow: 0 14px 30px rgba(0, 175, 202, 0.3), 0 0 20px rgba(245, 197, 66, 0.34);
+    }
+
+    .board-card:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .board-card.played {
+      background: rgba(7, 22, 44, 0.58);
+      border: 2px dashed rgba(148, 163, 184, 0.22);
+      box-shadow: none;
+      cursor: default;
+      opacity: 0.78;
+    }
+
+    .board-card-value {
+      background: linear-gradient(180deg, #FFF5BF 0%, #F5C542 48%, #D4AF37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Заголовки категорий на табло */
+    .category-header {
+      background: linear-gradient(180deg, rgba(0, 175, 202, 0.26) 0%, rgba(7, 26, 51, 0.94) 100%);
+      border: 2px solid rgba(245, 197, 66, 0.58);
+      box-shadow: 0 6px 18px rgba(2, 10, 24, 0.45), inset 0 1px 0 rgba(255, 245, 191, 0.28);
+    }
+
+    /* Кнопки с градиентами и объёмом */
+    .btn-gold {
+      background: linear-gradient(135deg, #FDE047 0%, #F5C542 48%, #D4AF37 100%);
+      color: #071A33;
+      box-shadow: 0 8px 22px rgba(245, 197, 66, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.75);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 12px 26px rgba(245, 197, 66, 0.5);
+    }
+
+    .btn-gold:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-turquoise {
+      background: linear-gradient(135deg, #00C8E6 0%, #00AFCA 55%, #0284C7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 175, 202, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-turquoise:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 10px 24px rgba(0, 175, 202, 0.5);
+    }
+
+    .btn-turquoise:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(16, 185, 129, 0.5);
+    }
+
+    .btn-danger {
+      background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(239, 68, 68, 0.34), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow: 0 12px 26px rgba(239, 68, 68, 0.48);
+    }
+
+    /* Карточка команды на табло счетов */
+    .team-card {
+      background: rgba(13, 43, 82, 0.82);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .team-card:hover {
+      border-color: rgba(0, 175, 202, 0.65);
+    }
+
+    .team-card.active-turn {
+      background: linear-gradient(145deg, rgba(20, 68, 124, 0.96) 0%, rgba(11, 38, 76, 0.96) 100%);
+      transform: translateY(-3px);
+    }
+
+    /* Анимации */
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.65); }
+      50% { transform: scale(1.06); box-shadow: 0 0 24px 6px rgba(239, 68, 68, 0.42); }
+    }
+
+    .timer-urgent {
+      animation: pulseUrgent 0.9s infinite ease-in-out;
+    }
+
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.93) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .animate-modal {
+      animation: modalPop 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes answerReveal {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .animate-answer {
+      animation: answerReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatScore {
+      0% { opacity: 0; transform: translate(-50%, 10px) scale(0.75); }
+      18% { opacity: 1; transform: translate(-50%, -18px) scale(1.12); }
+      80% { opacity: 1; transform: translate(-50%, -62px) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -95px) scale(0.92); }
+    }
+
+    .floating-score {
+      position: fixed;
+      left: 50%;
+      top: 42%;
+      z-index: 120;
+      pointer-events: none;
+      animation: floatScore 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Круговой SVG-таймер */
+    .timer-ring-circle {
+      transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+
+    /* Тонкий скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(7, 26, 51, 0.7);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 175, 202, 0.55);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(245, 197, 66, 0.75);
+    }
+
+    /* Canvas для праздничного конфетти */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 40;
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-festive-glow text-slate-100 antialiased selection:bg-kzGold selection:text-kzNavy">
+
+  <!-- Фоновый деликатный национальный орнамент (низкая прозрачность) -->
+  <div class="bg-ornament-layer" aria-hidden="true">
+    <svg class="w-full h-full">
+      <defs>
+        <pattern id="kz-bg-ornament" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+          <path d="M60 12 C72 12 72 28 60 28 C48 28 48 12 60 12 Z M60 28 L60 92 M28 60 L92 60 M60 92 C72 92 72 108 60 108 C48 108 48 92 60 92 Z M12 60 C12 48 28 48 28 60 C28 72 12 72 12 60 Z M92 60 C92 48 108 48 108 60 C108 72 92 72 92 60 Z"
+                fill="none" stroke="#F5C542" stroke-width="2" />
+          <circle cx="60" cy="60" r="10" fill="none" stroke="#00AFCA" stroke-width="2" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#kz-bg-ornament)" />
+    </svg>
+  </div>
+
+  <!-- Canvas для праздничного конфетти -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Верхняя декоративная полоса с казахским национальным орнаментом -->
+  <div class="w-full h-5 sm:h-6 overflow-hidden border-b border-kzGold/45 bg-kzNavy relative z-20" aria-hidden="true">
+    <svg class="w-full h-full" preserveAspectRatio="none">
+      <defs>
+        <pattern id="kz-ornament-strip" x="0" y="0" width="96" height="24" patternUnits="userSpaceOnUse">
+          <rect width="96" height="24" fill="#06152B" />
+          <!-- Стилизованный мотив «Қошқар мүйіз» -->
+          <path d="M0 12 H12 C18 12 18 4 26 4 C33 4 33 10 28 10 C25 10 25 7 27 7 M48 12 H36 C30 12 30 4 22 4 M48 12 H60 C66 12 66 20 74 20 C81 20 81 14 76 14 C73 14 73 17 75 17 M96 12 H84 C78 12 78 20 70 20"
+                fill="none" stroke="#F5C542" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+          <circle cx="48" cy="12" r="3" fill="#00AFCA" stroke="#F5C542" stroke-width="1.2" />
+          <circle cx="0" cy="12" r="2.2" fill="#F5C542" />
+          <circle cx="96" cy="12" r="2.2" fill="#F5C542" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#kz-ornament-strip)" />
+    </svg>
+  </div>
+
+  <!-- Главный контейнер приложения -->
+  <div id="app" class="relative z-10 min-h-[calc(100vh-1.5rem)] flex flex-col">
+
+    <!-- =================================================================== -->
+    <!-- ЭКРАН 1: НАСТРОЙКА ПЕРЕД НАЧАЛОМ ИГРЫ                               -->
+    <!-- =================================================================== -->
+    <section id="screen-setup" class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-5 sm:py-8">
+      <div class="w-full max-w-5xl rounded-3xl bg-kzNavy/90 backdrop-blur-md border-2 border-kzGold/45 shadow-2xl overflow-hidden">
+
+        <!-- Шапка экрана настройки -->
+        <div class="relative px-5 sm:px-8 pt-6 pb-5 text-center bg-gradient-to-b from-kzSky/20 via-kzBlue/60 to-transparent border-b border-kzGold/25">
+          <!-- Кнопки звука и полного экрана -->
+          <div class="flex justify-end gap-2 mb-3 sm:mb-0 sm:absolute sm:top-4 sm:right-5">
+            <button onclick="toggleSound()" class="sound-toggle-btn flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold transition cursor-pointer" title="Включить / выключить звук">
+              <span class="sound-icon">🔊</span>
+              <span class="hidden sm:inline sound-label">Звук вкл</span>
+            </button>
+            <button onclick="toggleFullscreen()" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-sm font-semibold transition cursor-pointer" title="Полноэкранный режим">
+              <span>⛶</span>
+              <span class="hidden sm:inline">Полный экран</span>
+            </button>
+          </div>
+
+          <!-- Символика: золотое солнце и парящий беркут -->
+          <div class="inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-kzSky/35 to-kzNavy border-2 border-kzGold/75 shadow-lg mb-3">
+            <svg viewBox="0 0 80 80" class="w-12 h-12 sm:w-14 sm:h-14" aria-hidden="true">
+              <g stroke="#F5C542" stroke-width="2.5" stroke-linecap="round">
+                <line x1="40" y1="6" x2="40" y2="14" />
+                <line x1="40" y1="66" x2="40" y2="74" />
+                <line x1="6" y1="40" x2="14" y2="40" />
+                <line x1="66" y1="40" x2="74" y2="40" />
+                <line x1="16" y1="16" x2="22" y2="22" />
+                <line x1="58" y1="58" x2="64" y2="64" />
+                <line x1="64" y1="16" x2="58" y2="22" />
+                <line x1="22" y1="58" x2="16" y2="64" />
+                <line x1="27" y1="9" x2="30" y2="16" />
+                <line x1="53" y1="9" x2="50" y2="16" />
+                <line x1="9" y1="27" x2="16" y2="30" />
+                <line x1="71" y1="27" x2="64" y2="30" />
+              </g>
+              <circle cx="40" cy="36" r="15" fill="#F5C542" />
+              <path d="M12 52 C24 44, 34 48, 40 56 C46 48, 56 44, 68 52 C57 52, 48 56, 40 65 C32 56, 23 52, 12 52 Z" fill="#F5C542" stroke="#071A33" stroke-width="1.5" />
+            </svg>
+          </div>
+
+          <div class="inline-block px-4 py-1 rounded-full bg-kzGold/15 border border-kzGold/45 text-kzGold text-xs sm:text-sm font-bold tracking-wider uppercase mb-2">
+            Қазақстан Республикасының Тәуелсіздік күні
+          </div>
+          <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white drop-shadow">
+            16 Желтоқсан — <span class="text-kzGold">День Независимости РК</span>
+          </h1>
+          <p class="mt-2 text-base sm:text-xl text-sky-100/90 font-medium">
+            Интеллектуальная игра «Своя игра» для 5–9 классов • Строгая очерёдность команд
+          </p>
+        </div>
+
+        <!-- Тело настроек -->
+        <div class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+
+          <!-- Левая колонка: Настройка команд -->
+          <div class="lg:col-span-7 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h2 class="font-display text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
+                  <span>👥</span> Команды участников
+                </h2>
+                <p class="text-xs sm:text-sm text-sky-200/75">По очереди отвечает строго одна команда на каждый вопрос</p>
+              </div>
+              <button onclick="addTeam('setup')" class="btn-turquoise px-4 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center gap-1.5 cursor-pointer">
+                <span class="text-lg leading-none">+</span> Добавить команду
+              </button>
+            </div>
+
+            <!-- Список команд -->
+            <div id="setup-teams-list" class="space-y-3 max-h-[340px] overflow-y-auto pr-1.5 py-1">
+              <!-- Генерируется через JS -->
+            </div>
+
+            <div class="mt-3 text-xs sm:text-sm text-sky-200/70 flex items-center gap-2">
+              <span>💡</span>
+              <span>Нажмите на значок или цветной кружок, чтобы изменить иконку и цвет команды.</span>
+            </div>
+          </div>
+
+          <!-- Правая колонка: Таймер, штрафы и старт -->
+          <div class="lg:col-span-5 flex flex-col justify-between gap-5">
+            <div class="space-y-5">
+              <!-- Настройка времени таймера -->
+              <div class="rounded-2xl bg-kzBlue/60 border border-kzSky/35 p-4 sm:p-5">
+                <h2 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2 mb-3">
+                  <span>⏱️</span> Время на каждый вопрос
+                </h2>
+                <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-3 gap-2.5" id="timer-presets">
+                  <!-- Кнопки 15, 20, 30, 45, 60 сек -->
+                </div>
+              </div>
+
+              <!-- Переключатель штрафа -->
+              <div class="rounded-2xl bg-kzBlue/60 border border-kzSky/35 p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-4">
+                  <div>
+                    <h3 class="font-display text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                      <span>⚖️</span> Штраф за неверный ответ
+                    </h3>
+                    <p class="text-xs sm:text-sm text-sky-200/80 mt-0.5">
+                      Вычитать баллы вопроса при ошибке (выкл по умолчанию)
+                    </p>
+                  </div>
+                  <button
+                    id="penalty-toggle-btn"
+                    type="button"
+                    role="switch"
+                    aria-checked="false"
+                    onclick="togglePenaltyMode()"
+                    class="relative inline-flex h-9 w-16 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-600"
+                  >
+                    <span id="penalty-toggle-knob" class="pointer-events-none inline-block h-8 w-8 transform rounded-full bg-white shadow-md transition duration-200 ease-in-out translate-x-0"></span>
+                  </button>
+                </div>
+                <div id="penalty-status-text" class="mt-3 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg inline-block bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                  Выкл — при неверном ответе 0 баллов
+                </div>
+              </div>
+            </div>
+
+            <!-- Кнопка старта игры -->
+            <div>
+              <button
+                onclick="startNewGameFromSetup()"
+                class="btn-gold w-full py-4 sm:py-5 px-6 rounded-2xl font-display font-black text-xl sm:text-2xl tracking-wide uppercase flex items-center justify-center gap-3 cursor-pointer"
+              >
+                <span>🚀</span> Начать игру
+              </button>
+              <p class="text-center text-xs sm:text-sm text-sky-200/70 mt-2">
+                5 категорий • 25 вопросов • 100–500 баллов
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ЭКРАН 2: ИГРОВОЕ ТАБЛО И ОЧЕРЁДНОСТЬ ХОДА                           -->
+    <!-- =================================================================== -->
+    <section id="screen-board" class="hidden flex-1 flex flex-col px-2.5 sm:px-5 py-3 sm:py-4 max-w-[1720px] w-full mx-auto gap-3 sm:gap-3.5">
+
+      <!-- Верхняя шапка управления -->
+      <header class="rounded-2xl bg-kzNavy/90 backdrop-blur-md border border-kzGold/35 px-3.5 sm:px-5 py-2.5 shadow-lg flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-kzSky/40 to-kzBlue border border-kzGold/65 flex items-center justify-center shrink-0">
+            <span class="text-xl sm:text-2xl">☀️</span>
+          </div>
+          <div>
+            <h1 class="font-display font-extrabold text-base sm:text-xl lg:text-2xl text-white leading-tight">
+              16 Желтоқсан — <span class="text-kzGold">Своя игра</span>
+            </h1>
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-sky-200/85">
+              <span id="questions-remaining-badge" class="font-bold text-kzSky">Осталось: 25 / 25</span>
+              <span class="opacity-40">•</span>
+              <span id="board-timer-info">Таймер: 30 сек</span>
+              <span id="board-penalty-badge" class="hidden px-2 py-0.5 rounded-md bg-rose-500/25 border border-rose-400/40 text-rose-200 text-xs font-bold">Штраф ВКЛ</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Кнопки управления в шапке -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openTeamsManagerModal()" class="px-3.5 py-2.5 rounded-xl bg-kzSky/20 hover:bg-kzSky/35 border border-kzSky/55 text-sky-100 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>👥</span> Команды
+          </button>
+          <button onclick="toggleSound()" class="sound-toggle-btn px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer" title="Звук">
+            <span class="sound-icon">🔊</span>
+            <span class="hidden md:inline sound-label">Звук вкл</span>
+          </button>
+          <button onclick="toggleFullscreen()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer" title="Во весь экран">
+            <span>⛶</span>
+            <span class="hidden md:inline">Экран</span>
+          </button>
+          <button onclick="confirmFinishEarly()" class="px-3.5 py-2.5 rounded-xl bg-kzGold/20 hover:bg-kzGold/35 border border-kzGold/55 text-kzGold font-bold text-xs sm:text-sm transition flex items-center gap-1.5 cursor-pointer">
+            <span>🏆</span> Завершить игру
+          </button>
+        </div>
+      </header>
+
+      <!-- ЗАМЕТНЫЙ ИНДИКАТОР ТЕКУЩЕГО ХОДА НАД ТАБЛО -->
+      <div id="turn-banner" class="rounded-2xl border-2 px-4 sm:px-6 py-3 sm:py-3.5 shadow-xl flex flex-wrap items-center justify-between gap-3 transition-all duration-300">
+        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+          <div id="turn-banner-icon" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl border-2 border-white/30 shadow-md shrink-0">
+            🐆
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white/85">СЕЙЧАС ХОДИТ:</span>
+              <span id="turn-banner-team-name" class="font-display font-black text-xl sm:text-2xl lg:text-3xl text-white drop-shadow">
+                Барысы
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm lg:text-base text-white/90 font-medium mt-0.5">
+              👆 Выберите ячейку на табло — отвечать будет только эта команда
+            </p>
+          </div>
+        </div>
+
+        <button
+          onclick="passTurnToNextTeam()"
+          class="px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-kzNavy/85 hover:bg-kzNavy border-2 border-white/35 hover:border-kzGold text-white font-display font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2 cursor-pointer shrink-0"
+        >
+          <span>Передать ход</span>
+          <span class="text-lg leading-none">→</span>
+        </button>
+      </div>
+
+      <!-- ПАНЕЛЬ КОМАНД (ТАБЛО СЧЕТОВ) -->
+      <section aria-label="Счёт команд">
+        <div id="scoreboard-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-3">
+          <!-- Карточки команд генерируются динамически -->
+        </div>
+      </section>
+
+      <!-- ИГРОВАЯ СЕТКА 5×5 -->
+      <main class="flex-1 flex flex-col justify-center">
+        <div class="w-full overflow-x-auto pb-1">
+          <div id="game-grid" class="grid grid-cols-5 gap-2 sm:gap-3.5 min-w-[680px]">
+            <!-- 5 категорий × 5 номиналов генерируются динамически -->
+          </div>
+        </div>
+      </main>
+
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- ЭКРАН 3: ФИНАЛЬНЫЙ ЭКРАН (НАГРАЖДЕНИЕ)                              -->
+    <!-- =================================================================== -->
+    <section id="screen-results" class="hidden flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-6 relative z-30">
+      <div class="w-full max-w-5xl rounded-3xl bg-kzNavy/95 backdrop-blur-lg border-2 border-kzGold/65 shadow-2xl overflow-hidden animate-modal">
+
+        <!-- Шапка награждения -->
+        <div class="px-6 py-6 text-center bg-gradient-to-b from-kzGold/25 via-kzSky/15 to-transparent border-b border-kzGold/30">
+          <div class="text-5xl sm:text-6xl mb-2">🏆</div>
+          <div class="text-xs sm:text-sm uppercase tracking-widest font-bold text-kzGold mb-1">
+            16 Желтоқсан — День Независимости Республики Казахстан
+          </div>
+          <h2 class="font-display text-3xl sm:text-5xl font-black text-white drop-shadow">
+            Награждение победителей
+          </h2>
+          <p id="results-subtitle" class="mt-2 text-base sm:text-xl text-sky-100/95 font-semibold"></p>
+        </div>
+
+        <div class="p-5 sm:p-8 space-y-8">
+          <!-- Пьедестал почёта (Топ-3) -->
+          <div id="results-podium" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end max-w-4xl mx-auto pt-2">
+            <!-- Генерируется динамически -->
+          </div>
+
+          <!-- Итоговая таблица всех команд -->
+          <div class="rounded-2xl bg-kzBlue/55 border border-kzSky/35 overflow-hidden">
+            <div class="px-5 py-3.5 bg-kzNavy/80 border-b border-white/10 font-display font-bold text-base sm:text-lg text-kzGold flex flex-wrap items-center justify-between gap-2">
+              <span>📊 Итоговая таблица всех команд</span>
+              <span id="results-questions-summary" class="text-xs sm:text-sm font-medium text-sky-200/80"></span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-white/10 text-xs sm:text-sm uppercase tracking-wider text-sky-200/75 bg-kzNavy/40">
+                    <th class="py-3 px-4 sm:px-5">Место</th>
+                    <th class="py-3 px-4 sm:px-5">Команда</th>
+                    <th class="py-3 px-4 sm:px-5 text-center">Верных ответов</th>
+                    <th class="py-3 px-4 sm:px-5 text-right">Баллы</th>
+                  </tr>
+                </thead>
+                <tbody id="results-full-table" class="divide-y divide-white/10">
+                  <!-- Строки генерируются динамически -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Кнопки действий -->
+          <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pt-1">
+            <button id="btn-return-to-game" onclick="returnToBoardFromResults()" class="hidden px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-display font-bold text-base sm:text-lg transition cursor-pointer">
+              ← Вернуться к табло
+            </button>
+            <button onclick="replaySameTeams()" class="btn-gold px-7 py-4 rounded-2xl font-display font-black text-base sm:text-xl flex items-center gap-2 cursor-pointer">
+              <span>🔄</span> Сыграть ещё раз (с этими командами)
+            </button>
+            <button onclick="goToSetupScreen()" class="btn-turquoise px-7 py-4 rounded-2xl font-display font-bold text-base sm:text-xl flex items-center gap-2 cursor-pointer">
+              <span>⚙️</span> Настроить заново
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО ВОПРОСА (СТРОГО ОДНА ОТВЕЧАЮЩАЯ КОМАНДА)               -->
+  <!-- ===================================================================== -->
+  <div id="question-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-2.5 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-5xl rounded-3xl bg-gradient-to-b from-[#0F3566] to-[#071A33] border-2 border-kzGold/70 shadow-[0_24px_64px_rgba(0,0,0,0.75)] overflow-hidden animate-modal my-auto">
+
+      <!-- Верхняя цветная полоса -->
+      <div class="h-2.5 w-full bg-gradient-to-r from-kzSky via-kzGold to-kzSky"></div>
+
+      <!-- Шапка окна вопроса: Категория • Номинал + Яркая плашка отвечающей команды -->
+      <div class="px-5 sm:px-8 pt-4 sm:pt-5 pb-4 border-b border-white/15 bg-kzNavy/65 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2.5">
+          <span id="modal-category-value-badge" class="px-4 py-2 rounded-xl bg-kzSky/20 border-2 border-kzSky/60 text-white font-display font-extrabold text-base sm:text-xl">
+            Госсимволы РК • 300 баллов
+          </span>
+        </div>
+
+        <!-- Плашка: «Отвечает команда: [Иконка] [Название]» -->
+        <div id="modal-answering-team-badge" class="px-4 sm:px-5 py-2 rounded-xl border-2 font-display font-black text-base sm:text-xl text-white shadow-lg flex items-center gap-2">
+          <span class="text-white/90 font-semibold text-sm sm:text-base">Отвечает команда:</span>
+          <span id="modal-answering-team-icon" class="text-xl sm:text-2xl">🐆</span>
+          <span id="modal-answering-team-name">Барысы</span>
+        </div>
+      </div>
+
+      <!-- Основное содержимое модального окна -->
+      <div class="p-5 sm:p-8 space-y-5 sm:space-y-6">
+
+        <!-- Блок таймера -->
+        <div class="rounded-2xl bg-kzNavy/75 border border-kzSky/35 p-3.5 sm:p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4 w-full sm:w-auto">
+            <!-- Круговой индикатор -->
+            <div id="timer-ring-wrapper" class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 rounded-full flex items-center justify-center bg-kzNavy/90">
+              <svg class="w-full h-full" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="8" />
+                <circle id="timer-ring-progress" class="timer-ring-circle" cx="50" cy="50" r="42" fill="none" stroke="#00AFCA" stroke-width="8" stroke-linecap="round" stroke-dasharray="263.89" stroke-dashoffset="0" />
+              </svg>
+              <span id="timer-digits" class="absolute font-display font-black text-2xl sm:text-3xl text-white tabular-nums">30</span>
+            </div>
+
+            <!-- Полоса прогресса + бейдж времени -->
+            <div class="flex-1 sm:min-w-[230px]">
+              <div class="flex flex-wrap items-center gap-2 mb-2">
+                <span class="text-xs sm:text-sm uppercase tracking-wider font-bold text-sky-200/85">Таймер на ответ</span>
+                <span id="time-up-badge" class="hidden px-2.5 py-0.5 rounded-lg bg-rose-600 text-white font-display font-extrabold text-xs sm:text-sm animate-bounce">
+                  Время вышло!
+                </span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-white/10 overflow-hidden">
+                <div id="timer-linear-bar" class="h-full rounded-full bg-gradient-to-r from-kzSky to-kzGold transition-all duration-300" style="width: 100%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Кнопки управления таймером -->
+          <div class="flex flex-wrap items-center justify-center gap-2 shrink-0">
+            <button id="btn-timer-toggle" onclick="toggleTimerPause()" class="px-4 py-2.5 rounded-xl bg-kzSky/25 hover:bg-kzSky/40 border border-kzSky/60 text-white font-bold text-sm sm:text-base transition cursor-pointer">
+              ⏸ Пауза
+            </button>
+            <button onclick="addExtraTime(15)" class="px-3.5 py-2.5 rounded-xl bg-kzGold/20 hover:bg-kzGold/35 border border-kzGold/55 text-kzGold font-bold text-sm sm:text-base transition cursor-pointer">
+              +15 сек
+            </button>
+            <button onclick="resetQuestionTimer()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-sky-100 font-semibold text-sm sm:text-base transition cursor-pointer">
+              ↺ Сброс
+            </button>
+          </div>
+        </div>
+
+        <!-- Крупный текст вопроса -->
+        <div class="py-3 sm:py-5 px-2 sm:px-6 text-center">
+          <p id="modal-question-text" class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-snug sm:leading-snug drop-shadow">
+            Текст вопроса...
+          </p>
+        </div>
+
+        <!-- Блок правильного ответа -->
+        <div class="flex flex-col items-center">
+          <button
+            id="btn-reveal-answer"
+            onclick="revealCorrectAnswer()"
+            class="btn-gold px-7 py-3.5 rounded-2xl font-display font-extrabold text-lg sm:text-xl flex items-center gap-2.5 cursor-pointer"
+          >
+            <span>👁</span> Показать правильный ответ
+            <span class="hidden sm:inline-block ml-1 px-2 py-0.5 rounded-md bg-kzNavy/20 text-xs font-bold">Пробел</span>
+          </button>
+
+          <div id="modal-answer-box" class="hidden w-full rounded-2xl bg-gradient-to-r from-emerald-950/80 via-teal-950/80 to-emerald-950/80 border-2 border-kzGold/85 p-4 sm:p-6 text-center shadow-lg animate-answer">
+            <div class="text-xs sm:text-sm uppercase tracking-widest font-extrabold text-kzGold mb-1.5">
+              ✓ Правильный ответ
+            </div>
+            <p id="modal-answer-text" class="font-display font-bold text-xl sm:text-2xl lg:text-3xl text-white leading-snug">
+              Ответ...
+            </p>
+          </div>
+        </div>
+
+        <!-- Баннер результата оценки (показывается после нажатия Верно/Неверно) -->
+        <div id="modal-eval-feedback" class="hidden rounded-2xl p-4 text-center font-display font-extrabold text-lg sm:text-2xl animate-answer"></div>
+
+        <!-- БЛОК ОЦЕНКИ ОТВЕТА — ТОЛЬКО ДЛЯ ОДНОЙ АКТИВНОЙ КОМАНДЫ -->
+        <div id="modal-eval-controls" class="rounded-2xl bg-kzNavy/75 border border-white/15 p-4 sm:p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+            <button
+              id="btn-eval-correct"
+              onclick="evaluateAnswer(true)"
+              class="btn-success py-4 sm:py-5 px-6 rounded-2xl font-display font-black text-xl sm:text-2xl flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>✓</span>
+              <span id="btn-eval-correct-label">Верно (+300 баллов)</span>
+            </button>
+
+            <button
+              id="btn-eval-wrong"
+              onclick="evaluateAnswer(false)"
+              class="btn-danger py-4 sm:py-5 px-6 rounded-2xl font-display font-black text-xl sm:text-2xl flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>✗</span>
+              <span id="btn-eval-wrong-label">Неверно (0 баллов)</span>
+            </button>
+          </div>
+
+          <div class="flex justify-center pt-1">
+            <button
+              id="btn-return-question"
+              onclick="returnQuestionToBoard()"
+              class="px-4 py-2 rounded-xl bg-white/8 hover:bg-white/15 border border-white/20 text-sky-200/90 hover:text-white font-semibold text-sm sm:text-base transition flex items-center gap-2 cursor-pointer"
+            >
+              <span>↩</span> Вернуть вопрос на табло
+            </button>
+          </div>
+        </div>
+
+        <!-- Кнопка «Следующий ход» (появляется, если оценили вопрос до открытия ответа) -->
+        <div id="modal-next-turn-wrapper" class="hidden pt-1 flex justify-center">
+          <button
+            id="btn-next-turn-proceed"
+            onclick="proceedAfterAutoReveal()"
+            class="btn-gold w-full sm:w-auto min-w-[320px] py-4 sm:py-5 px-8 rounded-2xl font-display font-black text-xl sm:text-2xl flex items-center justify-center gap-3 cursor-pointer animate-answer"
+          >
+            Следующий ход →
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО: УПРАВЛЕНИЕ КОМАНДАМИ ВО ВРЕМЯ ИГРЫ                    -->
+  <!-- ===================================================================== -->
+  <div id="teams-manager-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-3xl bg-kzNavy border-2 border-kzSky/65 shadow-2xl p-5 sm:p-6 animate-modal space-y-4 my-auto">
+      <div class="flex items-center justify-between gap-3 border-b border-white/15 pb-3">
+        <div>
+          <h3 class="font-display font-extrabold text-xl sm:text-2xl text-white flex items-center gap-2">
+            <span>👥</span> Управление командами
+          </h3>
+          <p class="text-xs sm:text-sm text-sky-200/75">Добавляйте, переименовывайте или меняйте цвет и значок команд в ходе игры</p>
+        </div>
+        <button onclick="closeTeamsManagerModal()" class="w-10 h-10 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer shrink-0">✕</button>
+      </div>
+
+      <div id="ingame-teams-list" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1 py-1">
+        <!-- Генерируется динамически -->
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/15">
+        <button onclick="addTeam('ingame')" class="btn-turquoise px-4 py-2.5 rounded-xl font-display font-bold text-sm sm:text-base flex items-center gap-1.5 cursor-pointer">
+          <span class="text-lg leading-none">+</span> Добавить команду
+        </button>
+        <button onclick="closeTeamsManagerModal()" class="btn-gold px-6 py-2.5 rounded-xl font-display font-extrabold text-sm sm:text-base cursor-pointer">
+          Готово
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ (ВМЕСТО confirm/alert)                   -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-[70] bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-kzNavy border-2 border-kzGold/60 shadow-2xl p-6 animate-modal space-y-4">
+      <h3 id="confirm-modal-title" class="font-display font-bold text-xl text-white">Подтверждение</h3>
+      <p id="confirm-modal-message" class="text-sky-100/90 text-base leading-relaxed"></p>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200 font-semibold cursor-pointer">Отмена</button>
+        <button id="confirm-modal-ok-btn" class="btn-gold px-5 py-2.5 rounded-xl font-display font-bold cursor-pointer">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающие уведомления (Toast) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- ОСНОВНАЯ ЛОГИКА ИГРЫ (JAVASCRIPT)                                     -->
+  <!-- ===================================================================== -->
+  <script>
+    /* =======================================================================
+       1. БАЗА ИЗ 25 АКТУАЛЬНЫХ СВЕТСКИХ ВОПРОСОВ (5–9 КЛАССЫ)
+       ======================================================================= */
+    const CATEGORIES = [
+      {
+        id: 'symbols',
+        title: 'Госсимволы РК',
+        icon: '🦅',
+        questions: [
+          {
+            value: 100,
+            question: 'Что символизирует шанырак, изображённый в центре Государственного герба Казахстана?',
+            answer: 'Общий дом всех жителей Казахстана, благополучие семьи, мир и спокойствие.',
+          },
+          {
+            value: 200,
+            question: 'Какие мифологические крылатые скакуны изображены на Государственном гербе РК?',
+            answer: 'Тулпары (крылатые кони — символ смелости, верности и стремления к развитию).',
+          },
+          {
+            value: 300,
+            question: 'Назовите дату утверждения государственных символов независимого Казахстана (День государственных символов РК).',
+            answer: '4 июня 1992 года.',
+          },
+          {
+            value: 400,
+            question: 'Когда была утверждена действующая редакция Государственного гимна Республики Казахстан («Менің Қазақстаным»)?',
+            answer: '6 января 2006 года (впервые прозвучал как гимн 11 января 2006 года).',
+          },
+          {
+            value: 500,
+            question: 'Назовите авторов Государственного герба РК и композитора Государственного гимна РК.',
+            answer: 'Герб: Жандарбек Малибеков и Шота-Аман Уалиханов. Музыка гимна: Шамши Калдаяков (слова: Жумекен Нажимеденов и Нурсултан Назарбаев).',
+          },
+        ],
+      },
+      {
+        id: 'holidays',
+        title: 'Праздники и даты',
+        icon: '📅',
+        questions: [
+          {
+            value: 100,
+            question: 'В какой день теперь отмечается День Конституции Республики Казахстан?',
+            answer: '15 марта — в этот день в 2026 году на референдуме приняли новую Конституцию (раньше праздник отмечали 30 августа).',
+          },
+          {
+            value: 200,
+            question: 'Какой государственный праздник отмечают в Казахстане 7 мая?',
+            answer: 'День защитника Отечества (в 1992 году в этот день были созданы Вооружённые силы РК).',
+          },
+          {
+            value: 300,
+            question: 'С каким астрономическим явлением связано празднование Наурыза?',
+            answer: 'С днём весеннего равноденствия (20–21 марта; в Казахстане праздник отмечают 21–23 марта).',
+          },
+          {
+            value: 400,
+            question: 'Какой национальный праздник отмечается 25 октября и в честь какого события 1990 года он установлен?',
+            answer: 'День Республики — в честь принятия Декларации о государственном суверенитете Казахской ССР (25 октября 1990 года).',
+          },
+          {
+            value: 500,
+            question: 'Какой важнейший документ был принят 16 декабря 1991 года?',
+            answer: 'Конституционный закон «О государственной независимости Республики Казахстан».',
+          },
+        ],
+      },
+      {
+        id: 'independence',
+        title: 'Путь Независимости',
+        icon: '🏛️',
+        questions: [
+          {
+            value: 100,
+            question: 'Как называется Основной закон нашего государства и когда была принята новая Конституция РК?',
+            answer: 'Конституция Республики Казахстан; новая Конституция принята на референдуме 15 марта 2026 года и действует с 1 июля 2026 года (предыдущая — от 30 августа 1995 года).',
+          },
+          {
+            value: 200,
+            question: 'Назовите точную дату введения национальной валюты Казахстана — тенге.',
+            answer: '15 ноября 1993 года.',
+          },
+          {
+            value: 300,
+            question: 'Кто по Конституции является Верховным Главнокомандующим Вооружёнными силами Республики Казахстан?',
+            answer: 'Президент Республики Казахстан (действующий Президент — Касым-Жомарт Токаев).',
+          },
+          {
+            value: 400,
+            question: 'В каком году Акмола (ныне Астана) официально стала столицей Республики Казахстан?',
+            answer: 'В 1997 году (10 декабря 1997 года; международная презентация столицы состоялась 10 июня 1998 года).',
+          },
+          {
+            value: 500,
+            question: 'Когда Республика Казахстан стала полноправным членом Организации Объединённых Наций (ООН)?',
+            answer: '2 марта 1992 года.',
+          },
+        ],
+      },
+      {
+        id: 'heritage',
+        title: 'Наследие и наука',
+        icon: '🚀',
+        questions: [
+          {
+            value: 100,
+            question: 'Как называется традиционное разборное жилище, приспособленное к кочевому быту казахов?',
+            answer: 'Юрта (киіз үй).',
+          },
+          {
+            value: 200,
+            question: 'Какое редкое горное животное является одним из главных природных символов Казахстана?',
+            answer: 'Снежный барс (ирбис).',
+          },
+          {
+            value: 300,
+            question: 'В чём разница между саумалом и кумысом?',
+            answer: 'Саумал — это свежее парное кобылье молоко, а кумыс — кисломолочный напиток, получаемый путём его брожения.',
+          },
+          {
+            value: 400,
+            question: 'Как называется знаменитая археологическая находка сакской эпохи из Иссыкского кургана (1969–1970 гг.), ставшая одним из символов Казахстана?',
+            answer: '«Золотой человек» (Алтын адам).',
+          },
+          {
+            value: 500,
+            question: 'Назовите космодром в Казахстане и дату первого полёта в космос казахстанского космонавта Токтара Аубакирова.',
+            answer: 'Космодром Байконур; полёт Токтара Аубакирова состоялся 2 октября 1991 года.',
+          },
+        ],
+      },
+      {
+        id: 'geography',
+        title: 'География РК',
+        icon: '🏔️',
+        questions: [
+          {
+            value: 100,
+            question: 'Какое место в мире занимает Казахстан по площади территории?',
+            answer: '9-е место в мире (площадь — 2 724 900 км²).',
+          },
+          {
+            value: 200,
+            question: 'Какое озеро Казахстана в одной части почти пресное, а в другой — солёное?',
+            answer: 'Озеро Балхаш (западная часть пресная, восточная — солёная).',
+          },
+          {
+            value: 300,
+            question: 'Какое полезное ископаемое прославило Карагандинский бассейн?',
+            answer: 'Каменный уголь.',
+          },
+          {
+            value: 400,
+            question: 'Какие горы Казахстана самые высокие и как называется высшая точка страны?',
+            answer: 'Горы Тянь-Шань; высшая точка — пик Хан-Тенгри (6995 м, с ледником — 7010 м).',
+          },
+          {
+            value: 500,
+            question: 'Какая река является самой длинной на территории Казахстана и сколько областей сегодня входит в состав страны?',
+            answer: 'Река Иртыш (Ертіс, около 1700 км в пределах РК); в составе Казахстана 17 областей и 3 города республиканского значения (Астана, Алматы, Шымкент).',
+          },
+        ],
+      },
+    ];
+
+    const TOTAL_QUESTIONS = CATEGORIES.reduce((sum, c) => sum + c.questions.length, 0);
+    const STORAGE_KEY = 'kz_independence_jeopardy_single_team_v2';
+
+    const TEAM_COLORS = [
+      '#00AFCA', // Бирюзовый
+      '#F5C542', // Золотой
+      '#10B981', // Изумрудный
+      '#F97316', // Оранжевый
+      '#A855F7', // Фиолетовый
+      '#EC4899', // Розовый
+      '#3B82F6', // Лазурный
+      '#EF4444', // Рубиновый
+      '#14B8A6', // Морской
+      '#84CC16', // Лаймовый
+    ];
+
+    const TEAM_ICONS = ['🐆', '🐎', '🦅', '☀️', '⭐', '🛡️', '🏔️', '🚀', '🔥', '💎', '🧭', '👑'];
+    const DEFAULT_TEAM_NAMES = ['Барысы', 'Тулпары', 'Беркуты', 'Сункары', 'Арланы', 'Жалын', 'Кырандар', 'Номады', 'Алаш', 'Самрук'];
+    const TIMER_PRESETS = [15, 20, 30, 45, 60];
+
+    /* =======================================================================
+       2. СОСТОЯНИЕ ИГРЫ И АВТОСОХРАНЕНИЕ В LOCALSTORAGE
+       ======================================================================= */
+    let state = createDefaultState();
+
+    // Состояние активного модального окна вопроса
+    let currentQuestion = null; // { catIndex, qIndex, teamId, answerRevealed, evaluated, pendingToast }
+    let timerInterval = null;
+    let timerRemaining = 30;
+    let timerTotal = 30;
+    let timerPaused = false;
+    let confirmCallback = null;
+
+    function createDefaultState() {
+      return {
+        screen: 'setup', // 'setup' | 'board' | 'results'
+        teams: [
+          { id: generateId(), name: 'Барысы', color: TEAM_COLORS[0], icon: '🐆', score: 0, correctCount: 0 },
+          { id: generateId(), name: 'Тулпары', color: TEAM_COLORS[1], icon: '🐎', score: 0, correctCount: 0 },
+          { id: generateId(), name: 'Беркуты', color: TEAM_COLORS[2], icon: '🦅', score: 0, correctCount: 0 },
+        ],
+        activeTeamIndex: 0,
+        timerDuration: 30,
+        penaltyMode: false,
+        soundEnabled: true,
+        // Ключ: `${catIndex}-${qIndex}` -> { result: 'correct'|'wrong', teamName, teamIcon, teamColor }
+        answered: {},
+      };
+    }
+
+    function generateId() {
+      return 'tm_' + Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Не удалось сохранить состояние в localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.teams) && parsed.teams.length > 0) {
+          state = {
+            ...createDefaultState(),
+            ...parsed,
+            answered: parsed.answered && typeof parsed.answered === 'object' ? parsed.answered : {},
+          };
+          if (state.activeTeamIndex >= state.teams.length || state.activeTeamIndex < 0) {
+            state.activeTeamIndex = 0;
+          }
+        }
+      } catch (err) {
+        console.warn('Ошибка восстановления состояния из localStorage:', err);
+      }
+    }
+
+    /* =======================================================================
+       3. ЗВУКОВЫЕ ЭФФЕКТЫ НА WEB AUDIO API (БЕЗ ВНЕШНИХ ФАЙЛОВ)
+       ======================================================================= */
+    const SoundFX = (() => {
+      let ctx = null;
+
+      function getCtx() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            ctx = new AudioCtx();
+          }
+          if (ctx.state === 'suspended') {
+            ctx.resume();
+          }
+          return ctx;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration, type = 'sine', volume = 0.16, startDelay = 0, freqEnd = null) {
+        const audio = getCtx();
+        if (!audio) return;
+        try {
+          const now = audio.currentTime + startDelay;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (freqEnd) {
+            osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration);
+          }
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {
+          // Игнорируем ограничения автовоспроизведения браузера
+        }
+      }
+
+      return {
+        click() {
+          playTone(620, 0.07, 'triangle', 0.11, 0, 820);
+        },
+        openQuestion() {
+          playTone(440, 0.13, 'sine', 0.13, 0);
+          playTone(659.25, 0.2, 'sine', 0.14, 0.08);
+        },
+        tick(secondsLeft) {
+          const pitch = 780 + (5 - secondsLeft) * 75;
+          playTone(pitch, 0.08, 'triangle', 0.14);
+        },
+        timeUp() {
+          playTone(220, 0.9, 'triangle', 0.24, 0, 195);
+          playTone(330, 0.72, 'sine', 0.15, 0.02, 290);
+          playTone(440, 0.5, 'sine', 0.1, 0.04, 390);
+        },
+        reveal() {
+          playTone(523.25, 0.16, 'sine', 0.12, 0);
+          playTone(659.25, 0.2, 'sine', 0.12, 0.08);
+          playTone(783.99, 0.28, 'triangle', 0.13, 0.16);
+        },
+        correct() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => {
+            playTone(n, i === 3 ? 0.45 : 0.16, 'triangle', 0.18, i * 0.085);
+            playTone(n * 0.5, i === 3 ? 0.42 : 0.14, 'sine', 0.08, i * 0.085);
+          });
+        },
+        wrong() {
+          playTone(235, 0.18, 'sawtooth', 0.1, 0, 190);
+          playTone(175, 0.34, 'sawtooth', 0.1, 0.17, 140);
+        },
+        victory() {
+          const melody = [
+            { f: 523.25, d: 0.16, t: 0.00 },
+            { f: 659.25, d: 0.16, t: 0.14 },
+            { f: 783.99, d: 0.16, t: 0.28 },
+            { f: 1046.5, d: 0.38, t: 0.42 },
+            { f: 783.99, d: 0.16, t: 0.74 },
+            { f: 1046.5, d: 0.78, t: 0.90 },
+          ];
+          melody.forEach(m => {
+            playTone(m.f, m.d, 'triangle', 0.2, m.t);
+            playTone(m.f / 2, m.d, 'sine', 0.1, m.t);
+          });
+        },
+      };
+    })();
+
+    /* =======================================================================
+       4. УТИЛИТЫ (ЭКРАНИРОВАНИЕ, TOAST, ПОЛНЫЙ ЭКРАН, ПЛАВАЮЩИЕ БАЛЛЫ)
+       ======================================================================= */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const palette = {
+        info: 'bg-kzNavy/95 border-kzSky text-sky-100',
+        success: 'bg-emerald-950/95 border-emerald-400 text-emerald-100',
+        warning: 'bg-amber-950/95 border-kzGold text-amber-100',
+        error: 'bg-rose-950/95 border-rose-400 text-rose-100',
+      };
+      el.className = `pointer-events-auto px-5 py-3.5 rounded-2xl border-2 shadow-2xl font-semibold text-sm sm:text-base max-w-md transition-all duration-300 ${palette[type] || palette.info}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(10px)';
+        setTimeout(() => el.remove(), 300);
+      }, 3600);
+    }
+
+    function showFloatingScore(text, isPositive = true) {
+      const badge = document.createElement('div');
+      badge.className = `floating-score font-display font-black text-3xl sm:text-5xl px-6 py-3 rounded-3xl border-2 shadow-2xl ${
+        isPositive
+          ? 'bg-emerald-600/95 border-kzGold text-white'
+          : 'bg-rose-600/95 border-rose-200 text-white'
+      }`;
+      badge.textContent = text;
+      document.body.appendChild(badge);
+      setTimeout(() => badge.remove(), 1300);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      updateSoundButtons();
+      if (state.soundEnabled) {
+        SoundFX.click();
+        showToast('Звуковые эффекты включены', 'info');
+      } else {
+        showToast('Звуковые эффекты выключены', 'info');
+      }
+    }
+
+    function updateSoundButtons() {
+      document.querySelectorAll('.sound-toggle-btn').forEach(btn => {
+        const icon = btn.querySelector('.sound-icon');
+        const label = btn.querySelector('.sound-label');
+        if (icon) icon.textContent = state.soundEnabled ? '🔊' : '🔇';
+        if (label) label.textContent = state.soundEnabled ? 'Звук вкл' : 'Без звука';
+      });
+    }
+
+    function toggleFullscreen() {
+      SoundFX.click();
+      try {
+        if (!document.fullscreenElement) {
+          const req = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+          if (req) {
+            const p = req.call(document.documentElement);
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                showToast('Полноэкранный режим ограничен окном браузера', 'warning');
+              });
+            }
+          } else {
+            showToast('Полноэкранный режим не поддерживается этим браузером', 'warning');
+          }
+        } else {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (exit) exit.call(document);
+        }
+      } catch (err) {
+        showToast('Не удалось переключить полноэкранный режим', 'warning');
+      }
+    }
+
+    /* =======================================================================
+       5. МОДАЛЬНОЕ ОКНО ПОДТВЕРЖДЕНИЯ (ЗАМЕНА confirm)
+       ======================================================================= */
+    function openConfirmModal(title, message, okText, onConfirm) {
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-message').textContent = message;
+      const okBtn = document.getElementById('confirm-modal-ok-btn');
+      okBtn.textContent = okText;
+      confirmCallback = onConfirm;
+      okBtn.onclick = () => {
+        const cb = confirmCallback;
+        closeConfirmModal();
+        if (cb) cb();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      confirmCallback = null;
+    }
+
+    /* =======================================================================
+       6. ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ
+       ======================================================================= */
+    function renderCurrentScreen() {
+      const setupEl = document.getElementById('screen-setup');
+      const boardEl = document.getElementById('screen-board');
+      const resultsEl = document.getElementById('screen-results');
+
+      setupEl.classList.add('hidden');
+      boardEl.classList.add('hidden');
+      resultsEl.classList.add('hidden');
+
+      updateSoundButtons();
+
+      if (state.screen === 'setup') {
+        stopConfetti();
+        setupEl.classList.remove('hidden');
+        renderSetupScreen();
+      } else if (state.screen === 'board') {
+        stopConfetti();
+        boardEl.classList.remove('hidden');
+        renderBoardScreen();
+      } else if (state.screen === 'results') {
+        resultsEl.classList.remove('hidden');
+        renderResultsScreen();
+        startConfetti();
+      }
+    }
+
+    /* =======================================================================
+       7. ЭКРАН НАСТРОЙКИ И УПРАВЛЕНИЕ КОМАНДАМИ
+       ======================================================================= */
+    function renderSetupScreen() {
+      renderTeamsEditorList('setup-teams-list', 'setup');
+      renderTimerPresets();
+      renderPenaltyToggle();
+    }
+
+    // Универсальный рендер списка команд (используется на экране настройки и в окне «Команды» во время игры)
+    function renderTeamsEditorList(containerId, context) {
+      const list = document.getElementById(containerId);
+      if (!list) return;
+      list.innerHTML = '';
+
+      state.teams.forEach((team, idx) => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 rounded-2xl bg-kzBlue/65 border border-white/15 hover:border-kzSky/50 transition';
+
+        row.innerHTML = `
+          <span class="w-6 text-center font-display font-bold text-sm text-sky-200/75 shrink-0">${idx + 1}.</span>
+
+          <!-- Кнопка смены эмодзи -->
+          <button
+            type="button"
+            onclick="cycleTeamIcon('${team.id}', '${context}')"
+            class="w-11 h-11 rounded-xl bg-kzNavy/90 border border-white/20 hover:border-kzGold text-2xl flex items-center justify-center shrink-0 transition cursor-pointer"
+            title="Сменить иконку"
+          >${team.icon}</button>
+
+          <!-- Кнопка смены цвета -->
+          <button
+            type="button"
+            onclick="cycleTeamColor('${team.id}', '${context}')"
+            class="w-9 h-9 rounded-full border-2 border-white/85 shadow shrink-0 transition hover:scale-110 cursor-pointer"
+            style="background-color: ${team.color};"
+            title="Сменить цвет"
+          ></button>
+
+          <!-- Название команды -->
+          <input
+            type="text"
+            value="${escapeHtml(team.name)}"
+            maxlength="32"
+            placeholder="Название команды"
+            oninput="updateTeamName('${team.id}', this.value, '${context}')"
+            class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-kzNavy/85 border border-kzSky/40 text-white font-display font-bold text-base sm:text-lg focus:outline-none focus:border-kzGold"
+          />
+
+          ${
+            context === 'ingame'
+              ? `<span class="hidden sm:inline-block px-2.5 py-1 rounded-lg bg-kzNavy/80 border border-kzGold/35 text-kzGold font-display font-extrabold text-sm shrink-0">${team.score} б.</span>`
+              : ''
+          }
+
+          <!-- Удаление команды (минимум 1 должна остаться) -->
+          <button
+            type="button"
+            onclick="removeTeam('${team.id}', '${context}')"
+            ${state.teams.length <= 1 ? 'disabled' : ''}
+            class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 font-bold transition ${
+              state.teams.length <= 1
+                ? 'bg-white/5 text-slate-500 cursor-not-allowed'
+                : 'bg-rose-500/20 hover:bg-rose-500/40 border border-rose-400/35 text-rose-200 cursor-pointer'
+            }"
+            title="${state.teams.length <= 1 ? 'Должна остаться минимум 1 команда' : 'Удалить команду'}"
+          >✕</button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function addTeam(context) {
+      SoundFX.click();
+      const idx = state.teams.length;
+      const defaultName = DEFAULT_TEAM_NAMES[idx] || `Команда ${idx + 1}`;
+      state.teams.push({
+        id: generateId(),
+        name: defaultName,
+        color: TEAM_COLORS[idx % TEAM_COLORS.length],
+        icon: TEAM_ICONS[idx % TEAM_ICONS.length],
+        score: 0,
+        correctCount: 0,
+      });
+      saveState();
+
+      if (context === 'setup') {
+        renderTeamsEditorList('setup-teams-list', 'setup');
+        const list = document.getElementById('setup-teams-list');
+        list.scrollTop = list.scrollHeight;
+      } else {
+        renderTeamsEditorList('ingame-teams-list', 'ingame');
+        const list = document.getElementById('ingame-teams-list');
+        list.scrollTop = list.scrollHeight;
+        renderBoardScreen();
+      }
+    }
+
+    function removeTeam(id, context) {
+      if (state.teams.length <= 1) return;
+      SoundFX.click();
+      const removedIdx = state.teams.findIndex(t => t.id === id);
+      state.teams = state.teams.filter(t => t.id !== id);
+      if (state.activeTeamIndex >= state.teams.length) {
+        state.activeTeamIndex = 0;
+      } else if (removedIdx !== -1 && removedIdx < state.activeTeamIndex) {
+        state.activeTeamIndex = Math.max(0, state.activeTeamIndex - 1);
+      }
+      saveState();
+
+      if (context === 'setup') {
+        renderTeamsEditorList('setup-teams-list', 'setup');
+      } else {
+        renderTeamsEditorList('ingame-teams-list', 'ingame');
+        renderBoardScreen();
+      }
+    }
+
+    function updateTeamName(id, value, context) {
+      const team = state.teams.find(t => t.id === id);
+      if (!team) return;
+      team.name = value;
+      saveState();
+      if (context === 'ingame') {
+        renderTurnBanner();
+        renderScoreboard();
+      }
+    }
+
+    function cycleTeamIcon(id, context) {
+      SoundFX.click();
+      const team = state.teams.find(t => t.id === id);
+      if (!team) return;
+      const currentIdx = TEAM_ICONS.indexOf(team.icon);
+      team.icon = TEAM_ICONS[(currentIdx + 1) % TEAM_ICONS.length];
+      saveState();
+      if (context === 'setup') {
+        renderTeamsEditorList('setup-teams-list', 'setup');
+      } else {
+        renderTeamsEditorList('ingame-teams-list', 'ingame');
+        renderBoardScreen();
+      }
+    }
+
+    function cycleTeamColor(id, context) {
+      SoundFX.click();
+      const team = state.teams.find(t => t.id === id);
+      if (!team) return;
+      const currentIdx = TEAM_COLORS.indexOf(team.color);
+      team.color = TEAM_COLORS[(currentIdx + 1) % TEAM_COLORS.length];
+      saveState();
+      if (context === 'setup') {
+        renderTeamsEditorList('setup-teams-list', 'setup');
+      } else {
+        renderTeamsEditorList('ingame-teams-list', 'ingame');
+        renderBoardScreen();
+      }
+    }
+
+    function openTeamsManagerModal() {
+      SoundFX.click();
+      renderTeamsEditorList('ingame-teams-list', 'ingame');
+      document.getElementById('teams-manager-modal').classList.remove('hidden');
+    }
+
+    function closeTeamsManagerModal() {
+      SoundFX.click();
+      // Убедимся, что нет пустых названий команд
+      state.teams.forEach((team, i) => {
+        if (!team.name || !team.name.trim()) {
+          team.name = DEFAULT_TEAM_NAMES[i] || `Команда ${i + 1}`;
+        } else {
+          team.name = team.name.trim();
+        }
+      });
+      saveState();
+      document.getElementById('teams-manager-modal').classList.add('hidden');
+      renderBoardScreen();
+    }
+
+    function renderTimerPresets() {
+      const container = document.getElementById('timer-presets');
+      container.innerHTML = '';
+      TIMER_PRESETS.forEach(sec => {
+        const isSelected = state.timerDuration === sec;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectTimerPreset(sec);
+        btn.className = `py-3 px-2 rounded-xl font-display font-extrabold text-base border-2 transition cursor-pointer ${
+          isSelected
+            ? 'bg-kzGold text-kzNavy border-kzGold shadow-lg scale-[1.03]'
+            : 'bg-kzNavy/75 text-sky-100 border-white/15 hover:border-kzSky'
+        }`;
+        btn.textContent = `${sec} сек`;
+        container.appendChild(btn);
+      });
+    }
+
+    function selectTimerPreset(sec) {
+      SoundFX.click();
+      state.timerDuration = sec;
+      saveState();
+      renderTimerPresets();
+    }
+
+    function togglePenaltyMode() {
+      SoundFX.click();
+      state.penaltyMode = !state.penaltyMode;
+      saveState();
+      renderPenaltyToggle();
+    }
+
+    function renderPenaltyToggle() {
+      const btn = document.getElementById('penalty-toggle-btn');
+      const knob = document.getElementById('penalty-toggle-knob');
+      const status = document.getElementById('penalty-status-text');
+
+      btn.setAttribute('aria-checked', String(state.penaltyMode));
+      if (state.penaltyMode) {
+        btn.classList.remove('bg-slate-600');
+        btn.classList.add('bg-rose-500');
+        knob.classList.remove('translate-x-0');
+        knob.classList.add('translate-x-7');
+        status.className = 'mt-3 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg inline-block bg-rose-500/20 text-rose-200 border border-rose-400/40';
+        status.textContent = 'Вкл — при неверном ответе вычитаются баллы вопроса';
+      } else {
+        btn.classList.remove('bg-rose-500');
+        btn.classList.add('bg-slate-600');
+        knob.classList.remove('translate-x-7');
+        knob.classList.add('translate-x-0');
+        status.className = 'mt-3 text-xs sm:text-sm font-semibold px-3 py-1.5 rounded-lg inline-block bg-emerald-500/20 text-emerald-200 border border-emerald-400/35';
+        status.textContent = 'Выкл — при неверном ответе 0 баллов';
+      }
+    }
+
+    function startNewGameFromSetup() {
+      state.teams.forEach((team, i) => {
+        if (!team.name || !team.name.trim()) {
+          team.name = DEFAULT_TEAM_NAMES[i] || `Команда ${i + 1}`;
+        } else {
+          team.name = team.name.trim();
+        }
+        team.score = 0;
+        team.correctCount = 0;
+      });
+      state.answered = {};
+      state.activeTeamIndex = 0;
+      state.screen = 'board';
+      saveState();
+      SoundFX.correct();
+      renderCurrentScreen();
+    }
+
+    /* =======================================================================
+       8. ИГРОВОЕ ТАБЛО, ИНДИКАТОР ХОДА И ПАНЕЛЬ КОМАНД
+       ======================================================================= */
+    function getActiveTeam() {
+      if (!state.teams.length) return null;
+      if (state.activeTeamIndex >= state.teams.length || state.activeTeamIndex < 0) {
+        state.activeTeamIndex = 0;
+      }
+      return state.teams[state.activeTeamIndex];
+    }
+
+    function renderBoardScreen() {
+      const answeredCount = Object.keys(state.answered).length;
+      const remaining = TOTAL_QUESTIONS - answeredCount;
+
+      document.getElementById('questions-remaining-badge').textContent = `Осталось: ${remaining} / ${TOTAL_QUESTIONS}`;
+      document.getElementById('board-timer-info').textContent = `Таймер: ${state.timerDuration} сек`;
+
+      const penaltyBadge = document.getElementById('board-penalty-badge');
+      if (state.penaltyMode) {
+        penaltyBadge.classList.remove('hidden');
+      } else {
+        penaltyBadge.classList.add('hidden');
+      }
+
+      renderTurnBanner();
+      renderScoreboard();
+      renderGameGrid();
+    }
+
+    function renderTurnBanner() {
+      const team = getActiveTeam();
+      if (!team) return;
+      const banner = document.getElementById('turn-banner');
+      const iconEl = document.getElementById('turn-banner-icon');
+      const nameEl = document.getElementById('turn-banner-team-name');
+
+      banner.style.background = `linear-gradient(125deg, ${team.color}48 0%, rgba(13, 43, 82, 0.94) 68%, rgba(7, 26, 51, 0.96) 100%)`;
+      banner.style.borderColor = team.color;
+      banner.style.boxShadow = `0 10px 28px ${team.color}30`;
+
+      iconEl.textContent = team.icon;
+      iconEl.style.backgroundColor = `${team.color}40`;
+      iconEl.style.borderColor = team.color;
+
+      nameEl.textContent = team.name;
+    }
+
+    function passTurnToNextTeam() {
+      if (state.teams.length <= 1) {
+        showToast('В игре участвует одна команда', 'info');
+        return;
+      }
+      SoundFX.click();
+      state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teams.length;
+      saveState();
+      const nextTeam = getActiveTeam();
+      renderTurnBanner();
+      renderScoreboard();
+      showToast(`Ход передан команде: ${nextTeam.icon} ${nextTeam.name}`, 'info');
+    }
+
+    function selectActiveTeam(index) {
+      if (index === state.activeTeamIndex) return;
+      SoundFX.click();
+      state.activeTeamIndex = index;
+      saveState();
+      const team = getActiveTeam();
+      renderTurnBanner();
+      renderScoreboard();
+      showToast(`Активная команда: ${team.icon} ${team.name}`, 'info');
+    }
+
+    function renderScoreboard() {
+      const grid = document.getElementById('scoreboard-grid');
+      grid.innerHTML = '';
+
+      const count = state.teams.length;
+      grid.className =
+        count <= 2
+          ? 'grid grid-cols-1 sm:grid-cols-2 gap-3'
+          : count === 3
+          ? 'grid grid-cols-1 sm:grid-cols-3 gap-3'
+          : count === 4
+          ? 'grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3'
+          : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2.5';
+
+      const maxScore = Math.max(...state.teams.map(t => t.score));
+
+      state.teams.forEach((team, idx) => {
+        const isActive = idx === state.activeTeamIndex;
+        const isLeader = maxScore > 0 && team.score === maxScore;
+
+        const card = document.createElement('div');
+        card.onclick = () => selectActiveTeam(idx);
+        card.className = `team-card rounded-2xl p-3 sm:p-3.5 cursor-pointer relative overflow-hidden ${
+          isActive ? 'active-turn' : ''
+        }`;
+
+        if (isActive) {
+          card.style.borderColor = team.color;
+          card.style.boxShadow = `0 0 0 3px ${team.color}40, 0 10px 24px rgba(0, 0, 0, 0.45)`;
+        }
+
+        card.innerHTML = `
+          <div class="absolute top-0 left-0 right-0 h-1.5" style="background-color: ${team.color};"></div>
+
+          <div class="flex items-center justify-between gap-2.5 pt-0.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl flex items-center justify-center text-2xl shrink-0 border border-white/20" style="background-color: ${team.color}30;">
+                ${team.icon}
+              </span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-display font-extrabold text-sm sm:text-base lg:text-lg text-white truncate">${escapeHtml(team.name)}</span>
+                  ${isLeader ? '<span class="text-base shrink-0" title="Лидер">👑</span>' : ''}
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                  ${
+                    isActive
+                      ? `<span class="px-2 py-0.5 rounded-md font-display font-black text-[11px] uppercase tracking-wide text-kzNavy" style="background-color: ${team.color};">Ход</span>`
+                      : ''
+                  }
+                  <span class="text-xs text-sky-200/75 font-medium">Верных: ${team.correctCount || 0}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="text-right shrink-0">
+              <div class="font-display font-black text-2xl sm:text-3xl lg:text-4xl leading-none tabular-nums" style="color: ${team.score < 0 ? '#FDA4AF' : '#F5C542'};">
+                ${team.score}
+              </div>
+              <div class="text-[11px] text-sky-200/65 font-semibold mt-0.5">баллов</div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function renderGameGrid() {
+      const grid = document.getElementById('game-grid');
+      grid.innerHTML = '';
+
+      // 1-й ряд: 5 категорий
+      CATEGORIES.forEach(cat => {
+        const header = document.createElement('div');
+        header.className = 'category-header rounded-2xl p-2.5 sm:p-4 flex flex-col items-center justify-center text-center min-h-[78px] sm:min-h-[96px]';
+        header.innerHTML = `
+          <span class="text-xl sm:text-2xl mb-1">${cat.icon}</span>
+          <span class="font-display font-extrabold text-xs sm:text-sm md:text-base lg:text-lg text-white leading-tight uppercase tracking-wide">
+            ${escapeHtml(cat.title)}
+          </span>
+        `;
+        grid.appendChild(header);
+      });
+
+      // Следующие 5 рядов: номиналы 100–500
+      for (let qIndex = 0; qIndex < 5; qIndex++) {
+        CATEGORIES.forEach((cat, catIndex) => {
+          const q = cat.questions[qIndex];
+          const key = `${catIndex}-${qIndex}`;
+          const playedInfo = state.answered[key];
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `board-card rounded-2xl min-h-[76px] sm:min-h-[94px] lg:min-h-[104px] flex flex-col items-center justify-center p-2 ${
+            playedInfo ? 'played' : ''
+          }`;
+
+          if (playedInfo) {
+            btn.disabled = true;
+            if (playedInfo.result === 'correct') {
+              btn.innerHTML = `
+                <span class="text-3xl sm:text-4xl leading-none" title="Взяла команда: ${escapeHtml(playedInfo.teamName || '')}">${playedInfo.teamIcon || '✓'}</span>
+                <span class="mt-1 px-2 py-0.5 rounded-md text-[11px] sm:text-xs font-bold text-white/95 max-w-full truncate" style="background-color: ${playedInfo.teamColor || '#00AFCA'}45; border: 1px solid ${playedInfo.teamColor || '#00AFCA'}90;">
+                  ${escapeHtml(playedInfo.teamName || `+${q.value}`)}
+                </span>
+              `;
+            } else {
+              btn.innerHTML = `
+                <span class="font-display font-black text-3xl sm:text-4xl text-rose-400/75 leading-none">✗</span>
+                <span class="mt-1 text-[11px] sm:text-xs font-semibold text-slate-400 line-through">${q.value}</span>
+              `;
+            }
+          } else {
+            btn.onclick = () => openQuestionModal(catIndex, qIndex);
+            btn.innerHTML = `
+              <span class="board-card-value font-display font-black text-3xl sm:text-4xl lg:text-5xl tracking-tight">
+                ${q.value}
+              </span>
+            `;
+          }
+
+          grid.appendChild(btn);
+        });
+      }
+    }
+
+    /* =======================================================================
+       9. ОКНО ВОПРОСА (СТРОГО ОДНА ОТВЕЧАЮЩАЯ КОМАНДА, БЕЗ ПЕРЕХВАТА)
+       ======================================================================= */
+    function openQuestionModal(catIndex, qIndex) {
+      const cat = CATEGORIES[catIndex];
+      const q = cat.questions[qIndex];
+      const team = getActiveTeam();
+      if (!team) return;
+
+      currentQuestion = {
+        catIndex,
+        qIndex,
+        teamId: team.id,
+        answerRevealed: false,
+        evaluated: false,
+        pendingToast: null,
+      };
+
+      SoundFX.openQuestion();
+
+      // Шапка вопроса
+      document.getElementById('modal-category-value-badge').textContent = `${cat.icon} ${cat.title} • ${q.value} баллов`;
+
+      const teamBadge = document.getElementById('modal-answering-team-badge');
+      teamBadge.style.background = `linear-gradient(135deg, ${team.color}D9 0%, ${team.color}99 100%)`;
+      teamBadge.style.borderColor = team.color;
+      document.getElementById('modal-answering-team-icon').textContent = team.icon;
+      document.getElementById('modal-answering-team-name').textContent = team.name;
+
+      // Текст вопроса и ответа
+      document.getElementById('modal-question-text').textContent = q.question;
+      document.getElementById('modal-answer-text').textContent = q.answer;
+
+      // Сброс видимости ответа и результатов оценки
+      document.getElementById('btn-reveal-answer').classList.remove('hidden');
+      document.getElementById('modal-answer-box').classList.add('hidden');
+      document.getElementById('modal-eval-feedback').classList.add('hidden');
+      document.getElementById('modal-eval-controls').classList.remove('hidden');
+      document.getElementById('modal-next-turn-wrapper').classList.add('hidden');
+
+      const btnCorrect = document.getElementById('btn-eval-correct');
+      const btnWrong = document.getElementById('btn-eval-wrong');
+      btnCorrect.disabled = false;
+      btnWrong.disabled = false;
+      btnCorrect.classList.remove('opacity-60');
+      btnWrong.classList.remove('opacity-60');
+
+      document.getElementById('btn-eval-correct-label').textContent = `Верно (+${q.value} баллов)`;
+      document.getElementById('btn-eval-wrong-label').textContent = state.penaltyMode
+        ? `Неверно (-${q.value} баллов)`
+        : 'Неверно (0 баллов)';
+
+      // Показ модального окна и автозапуск таймера
+      document.getElementById('question-modal').classList.remove('hidden');
+      startQuestionTimer(state.timerDuration);
+    }
+
+    function startQuestionTimer(seconds) {
+      stopQuestionTimer();
+      timerTotal = seconds;
+      timerRemaining = seconds;
+      timerPaused = false;
+      document.getElementById('time-up-badge').classList.add('hidden');
+      updateTimerVisuals();
+
+      timerInterval = setInterval(() => {
+        if (timerPaused) return;
+        timerRemaining -= 1;
+
+        if (timerRemaining > 0 && timerRemaining <= 5) {
+          SoundFX.tick(timerRemaining);
+        }
+
+        if (timerRemaining <= 0) {
+          timerRemaining = 0;
+          stopQuestionTimer();
+          SoundFX.timeUp();
+          document.getElementById('time-up-badge').classList.remove('hidden');
+        }
+        updateTimerVisuals();
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerVisuals() {
+      const digits = document.getElementById('timer-digits');
+      const ring = document.getElementById('timer-ring-progress');
+      const ringWrap = document.getElementById('timer-ring-wrapper');
+      const linear = document.getElementById('timer-linear-bar');
+      const toggleBtn = document.getElementById('btn-timer-toggle');
+
+      digits.textContent = timerRemaining;
+      const ratio = timerTotal > 0 ? Math.max(0, Math.min(1, timerRemaining / timerTotal)) : 0;
+      const circumference = 2 * Math.PI * 42;
+      ring.style.strokeDasharray = circumference.toFixed(2);
+      ring.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
+      linear.style.width = `${(ratio * 100).toFixed(1)}%`;
+
+      // За 10 сек — оранжевый, за 5 сек — красный с мягким сигналом и пульсацией
+      if (timerRemaining <= 5) {
+        ring.style.stroke = '#EF4444';
+        digits.className = 'absolute font-display font-black text-2xl sm:text-3xl text-rose-400 tabular-nums';
+        linear.className = 'h-full rounded-full bg-gradient-to-r from-rose-600 to-red-400 transition-all duration-300';
+      } else if (timerRemaining <= 10) {
+        ring.style.stroke = '#F97316';
+        digits.className = 'absolute font-display font-black text-2xl sm:text-3xl text-orange-400 tabular-nums';
+        linear.className = 'h-full rounded-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-300';
+      } else {
+        ring.style.stroke = '#00AFCA';
+        digits.className = 'absolute font-display font-black text-2xl sm:text-3xl text-white tabular-nums';
+        linear.className = 'h-full rounded-full bg-gradient-to-r from-kzSky to-kzGold transition-all duration-300';
+      }
+
+      if (timerRemaining > 0 && timerRemaining <= 5 && !timerPaused) {
+        ringWrap.classList.add('timer-urgent');
+      } else {
+        ringWrap.classList.remove('timer-urgent');
+      }
+
+      toggleBtn.textContent = timerPaused ? '▶ Продолжить' : '⏸ Пауза';
+    }
+
+    function toggleTimerPause() {
+      SoundFX.click();
+      if (timerRemaining <= 0) return;
+      timerPaused = !timerPaused;
+      updateTimerVisuals();
+    }
+
+    function addExtraTime(extraSec) {
+      SoundFX.click();
+      const wasStopped = timerRemaining <= 0;
+      timerRemaining += extraSec;
+      timerTotal = Math.max(timerTotal, timerRemaining);
+      document.getElementById('time-up-badge').classList.add('hidden');
+      if (wasStopped && currentQuestion && !currentQuestion.evaluated) {
+        timerPaused = false;
+        timerInterval = setInterval(() => {
+          if (timerPaused) return;
+          timerRemaining -= 1;
+          if (timerRemaining > 0 && timerRemaining <= 5) SoundFX.tick(timerRemaining);
+          if (timerRemaining <= 0) {
+            timerRemaining = 0;
+            stopQuestionTimer();
+            SoundFX.timeUp();
+            document.getElementById('time-up-badge').classList.remove('hidden');
+          }
+          updateTimerVisuals();
+        }, 1000);
+      }
+      updateTimerVisuals();
+    }
+
+    function resetQuestionTimer() {
+      SoundFX.click();
+      if (currentQuestion && currentQuestion.evaluated) return;
+      startQuestionTimer(state.timerDuration);
+    }
+
+    function revealCorrectAnswer() {
+      if (!currentQuestion || currentQuestion.answerRevealed) return;
+      stopQuestionTimer();
+      timerPaused = true;
+      updateTimerVisuals();
+      currentQuestion.answerRevealed = true;
+      SoundFX.reveal();
+      document.getElementById('btn-reveal-answer').classList.add('hidden');
+      document.getElementById('modal-answer-box').classList.remove('hidden');
+    }
+
+    function evaluateAnswer(isCorrect) {
+      if (!currentQuestion || currentQuestion.evaluated) return;
+      currentQuestion.evaluated = true;
+      stopQuestionTimer();
+      timerPaused = true;
+      updateTimerVisuals();
+
+      const { catIndex, qIndex, teamId } = currentQuestion;
+      const q = CATEGORIES[catIndex].questions[qIndex];
+      const teamIdx = state.teams.findIndex(t => t.id === teamId);
+      const team = teamIdx !== -1 ? state.teams[teamIdx] : getActiveTeam();
+      if (!team) return;
+
+      const wasAnswerAlreadyRevealed = currentQuestion.answerRevealed;
+      let delta = 0;
+
+      if (isCorrect) {
+        delta = q.value;
+        team.score += delta;
+        team.correctCount = (team.correctCount || 0) + 1;
+        state.answered[`${catIndex}-${qIndex}`] = {
+          result: 'correct',
+          teamName: team.name,
+          teamIcon: team.icon,
+          teamColor: team.color,
+        };
+        SoundFX.correct();
+        showFloatingScore(`${team.icon} +${delta} баллов!`, true);
+      } else {
+        delta = state.penaltyMode ? -q.value : 0;
+        team.score += delta;
+        state.answered[`${catIndex}-${qIndex}`] = {
+          result: 'wrong',
+          teamName: team.name,
+          teamIcon: team.icon,
+          teamColor: team.color,
+        };
+        SoundFX.wrong();
+        showFloatingScore(delta < 0 ? `${team.icon} ${delta}` : `${team.icon} 0 баллов`, false);
+      }
+
+      // Очередь автоматически переходит к следующей команде по списку
+      state.activeTeamIndex = (state.activeTeamIndex + 1) % state.teams.length;
+      saveState();
+
+      const nextTeam = getActiveTeam();
+      const allAnswered = Object.keys(state.answered).length >= TOTAL_QUESTIONS;
+
+      // Формируем текст уведомления для табло
+      let toastMsg = '';
+      let toastType = isCorrect ? 'success' : 'warning';
+      if (isCorrect) {
+        toastMsg = allAnswered
+          ? `${team.icon} ${team.name} +${delta} баллов! Все вопросы сыграны!`
+          : `${team.icon} ${team.name} получает +${delta} баллов! Следующий ход: ${nextTeam.icon} ${nextTeam.name}`;
+      } else {
+        const penaltyStr = delta < 0 ? ` (${delta} баллов)` : ' (0 баллов)';
+        toastMsg = allAnswered
+          ? `${team.icon} ${team.name}: ответ неверный${penaltyStr}. Все вопросы сыграны!`
+          : `${team.icon} ${team.name}: ответ неверный${penaltyStr}. Следующий ход: ${nextTeam.icon} ${nextTeam.name}`;
+      }
+
+      // Визуальный баннер подтверждения внутри окна
+      const feedbackEl = document.getElementById('modal-eval-feedback');
+      feedbackEl.classList.remove('hidden');
+      if (isCorrect) {
+        feedbackEl.className = 'rounded-2xl p-3.5 sm:p-4 text-center font-display font-extrabold text-lg sm:text-2xl bg-emerald-600/30 border-2 border-emerald-400 text-emerald-100 animate-answer';
+        feedbackEl.textContent = `✓ Верно! Команда ${team.icon} ${team.name} получает +${delta} баллов`;
+      } else {
+        feedbackEl.className = 'rounded-2xl p-3.5 sm:p-4 text-center font-display font-extrabold text-lg sm:text-2xl bg-rose-600/30 border-2 border-rose-400 text-rose-100 animate-answer';
+        feedbackEl.textContent = delta < 0
+          ? `✗ Неверно! Команда ${team.icon} ${team.name} теряет ${Math.abs(delta)} баллов`
+          : `✗ Неверно! Команда ${team.icon} ${team.name} получает 0 баллов`;
+      }
+
+      if (wasAnswerAlreadyRevealed) {
+        // Ответ уже был открыт ранее -> блокируем кнопки, плавно закрываем через ~600 мс и показываем toast
+        document.getElementById('btn-eval-correct').disabled = true;
+        document.getElementById('btn-eval-wrong').disabled = true;
+        document.getElementById('btn-eval-correct').classList.add('opacity-60');
+        document.getElementById('btn-eval-wrong').classList.add('opacity-60');
+
+        setTimeout(() => {
+          finishQuestionAndCloseModal(toastMsg, toastType);
+        }, 620);
+      } else {
+        // Ответ НЕ был открыт заранее -> автоматически раскрываем правильный ответ и заменяем кнопки оценки на «Следующий ход»
+        currentQuestion.answerRevealed = true;
+        currentQuestion.pendingToast = { msg: toastMsg, type: toastType };
+
+        document.getElementById('btn-reveal-answer').classList.add('hidden');
+        document.getElementById('modal-answer-box').classList.remove('hidden');
+        document.getElementById('modal-eval-controls').classList.add('hidden');
+
+        const nextBtn = document.getElementById('btn-next-turn-proceed');
+        if (allAnswered) {
+          nextBtn.textContent = '🏆 Перейти к награждению →';
+        } else {
+          nextBtn.textContent = `Следующий ход: ${nextTeam.icon} ${nextTeam.name} →`;
+        }
+        document.getElementById('modal-next-turn-wrapper').classList.remove('hidden');
+      }
+    }
+
+    function proceedAfterAutoReveal() {
+      if (!currentQuestion) return;
+      SoundFX.click();
+      const pending = currentQuestion.pendingToast;
+      finishQuestionAndCloseModal(pending ? pending.msg : null, pending ? pending.type : 'info');
+    }
+
+    function finishQuestionAndCloseModal(toastMsg, toastType) {
+      stopQuestionTimer();
+      currentQuestion = null;
+      document.getElementById('question-modal').classList.add('hidden');
+
+      const allAnswered = Object.keys(state.answered).length >= TOTAL_QUESTIONS;
+      if (allAnswered) {
+        renderBoardScreen();
+        if (toastMsg) showToast(toastMsg, toastType);
+        setTimeout(() => {
+          state.screen = 'results';
+          saveState();
+          SoundFX.victory();
+          renderCurrentScreen();
+        }, 550);
+      } else {
+        renderBoardScreen();
+        if (toastMsg) showToast(toastMsg, toastType);
+      }
+    }
+
+    // Отмена выбора ячейки без начисления баллов и без смены хода
+    function returnQuestionToBoard() {
+      if (!currentQuestion || currentQuestion.evaluated) return;
+      SoundFX.click();
+      stopQuestionTimer();
+      currentQuestion = null;
+      document.getElementById('question-modal').classList.add('hidden');
+      showToast('Вопрос возвращён на табло — очередь не изменилась', 'info');
+    }
+
+    /* =======================================================================
+       10. ЗАВЕРШЕНИЕ ИГРЫ И ФИНАЛЬНЫЙ ЭКРАН (НАГРАЖДЕНИЕ)
+       ======================================================================= */
+    function confirmFinishEarly() {
+      SoundFX.click();
+      const remaining = TOTAL_QUESTIONS - Object.keys(state.answered).length;
+      if (remaining === 0) {
+        state.screen = 'results';
+        saveState();
+        SoundFX.victory();
+        renderCurrentScreen();
+        return;
+      }
+      openConfirmModal(
+        'Завершить игру и перейти к награждению?',
+        `На табло ещё осталось ${remaining} несыгранных вопросов. При необходимости вы сможете вернуться к табло с экрана итогов.`,
+        'К награждению',
+        () => {
+          state.screen = 'results';
+          saveState();
+          SoundFX.victory();
+          renderCurrentScreen();
+        }
+      );
+    }
+
+    function renderResultsScreen() {
+      const answeredCount = Object.keys(state.answered).length;
+      const remaining = TOTAL_QUESTIONS - answeredCount;
+
+      const returnBtn = document.getElementById('btn-return-to-game');
+      if (remaining > 0) {
+        returnBtn.classList.remove('hidden');
+      } else {
+        returnBtn.classList.add('hidden');
+      }
+
+      const ranked = [...state.teams].sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return (b.correctCount || 0) - (a.correctCount || 0);
+      });
+
+      const topScore = ranked[0] ? ranked[0].score : 0;
+      const winners = ranked.filter(t => t.score === topScore);
+      const subtitle = document.getElementById('results-subtitle');
+      if (winners.length === 1) {
+        subtitle.textContent = `Победитель игры: ${winners[0].icon} ${winners[0].name} — ${winners[0].score} баллов!`;
+      } else if (winners.length > 1) {
+        subtitle.textContent = `Дружеская ничья на 1 месте: ${winners.map(w => `${w.icon} ${w.name}`).join(' и ')} (${topScore} баллов)!`;
+      } else {
+        subtitle.textContent = 'Благодарим всех участников за яркую игру!';
+      }
+
+      document.getElementById('results-questions-summary').textContent = `Сыграно вопросов: ${answeredCount} из ${TOTAL_QUESTIONS}`;
+
+      // Пьедестал почёта (Топ-3)
+      const podium = document.getElementById('results-podium');
+      podium.innerHTML = '';
+
+      const podiumData = [];
+      if (ranked[1]) podiumData.push({ team: ranked[1], place: 2, medal: '🥈', heightClass: 'sm:min-h-[190px]', border: 'border-slate-300/75', bg: 'from-slate-400/25 to-kzBlue/85', orderClass: 'order-2 sm:order-1' });
+      if (ranked[0]) podiumData.push({ team: ranked[0], place: 1, medal: '🥇', heightClass: 'sm:min-h-[235px]', border: 'border-kzGold', bg: 'from-kzGold/35 to-kzBlue/90', orderClass: 'order-1 sm:order-2' });
+      if (ranked[2]) podiumData.push({ team: ranked[2], place: 3, medal: '🥉', heightClass: 'sm:min-h-[160px]', border: 'border-amber-600/80', bg: 'from-amber-700/30 to-kzBlue/85', orderClass: 'order-3 sm:order-3' });
+
+      podium.className =
+        podiumData.length === 1
+          ? 'grid grid-cols-1 max-w-sm mx-auto pt-2'
+          : podiumData.length === 2
+          ? 'grid grid-cols-1 sm:grid-cols-2 gap-4 items-end max-w-2xl mx-auto pt-2'
+          : 'grid grid-cols-1 sm:grid-cols-3 gap-4 items-end max-w-4xl mx-auto pt-2';
+
+      podiumData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = `${item.orderClass} ${item.heightClass} rounded-3xl bg-gradient-to-b ${item.bg} border-2 ${item.border} p-5 flex flex-col items-center justify-between text-center shadow-xl`;
+        card.innerHTML = `
+          <div class="text-4xl sm:text-5xl mb-1">${item.medal}</div>
+          <div class="my-2">
+            <div class="w-14 h-14 mx-auto rounded-2xl flex items-center justify-center text-3xl mb-2 border border-white/25" style="background-color: ${item.team.color}35;">
+              ${item.team.icon}
+            </div>
+            <div class="font-display font-black text-xl sm:text-2xl text-white break-words">${escapeHtml(item.team.name)}</div>
+            <div class="text-xs sm:text-sm text-sky-200/80 mt-0.5">${item.place}-е место • Верных: ${item.team.correctCount || 0}</div>
+          </div>
+          <div class="mt-2 px-4 py-1.5 rounded-xl bg-kzNavy/85 border border-kzGold/45 font-display font-black text-2xl sm:text-3xl text-kzGold">
+            ${item.team.score}
+          </div>
+        `;
+        podium.appendChild(card);
+      });
+
+      // Итоговая таблица всех команд
+      const tbody = document.getElementById('results-full-table');
+      tbody.innerHTML = '';
+      ranked.forEach((team, idx) => {
+        const placeLabel = idx === 0 ? '🥇 1' : idx === 1 ? '🥈 2' : idx === 2 ? '🥉 3' : `${idx + 1}`;
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-white/5 transition';
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 sm:px-5 font-display font-black text-lg text-kzGold whitespace-nowrap">${placeLabel}</td>
+          <td class="py-3.5 px-4 sm:px-5">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl flex items-center justify-center text-xl shrink-0 border border-white/15" style="background-color: ${team.color}30;">
+                ${team.icon}
+              </span>
+              <span class="font-display font-bold text-base sm:text-lg text-white">${escapeHtml(team.name)}</span>
+            </div>
+          </td>
+          <td class="py-3.5 px-4 sm:px-5 text-center font-display font-bold text-base sm:text-lg text-sky-100">
+            ${team.correctCount || 0}
+          </td>
+          <td class="py-3.5 px-4 sm:px-5 text-right font-display font-black text-xl sm:text-2xl text-kzGold tabular-nums">
+            ${team.score}
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function returnToBoardFromResults() {
+      SoundFX.click();
+      state.screen = 'board';
+      saveState();
+      renderCurrentScreen();
+    }
+
+    function replaySameTeams() {
+      SoundFX.correct();
+      state.teams.forEach(t => {
+        t.score = 0;
+        t.correctCount = 0;
+      });
+      state.answered = {};
+      state.activeTeamIndex = 0;
+      state.screen = 'board';
+      saveState();
+      renderCurrentScreen();
+    }
+
+    function goToSetupScreen() {
+      SoundFX.click();
+      state.answered = {};
+      state.teams.forEach(t => {
+        t.score = 0;
+        t.correctCount = 0;
+      });
+      state.activeTeamIndex = 0;
+      state.screen = 'setup';
+      saveState();
+      renderCurrentScreen();
+    }
+
+    /* =======================================================================
+       11. ПРАЗДНИЧНОЕ КОНФЕТТИ НА HTML CANVAS
+       ======================================================================= */
+    let confettiAnimId = null;
+    let confettiParticles = [];
+
+    function resizeConfettiCanvas() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function startConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      stopConfetti();
+
+      canvas.style.display = 'block';
+      resizeConfettiCanvas();
+      const ctx = canvas.getContext('2d');
+      const colors = ['#F5C542', '#00AFCA', '#FFF5BF', '#FFFFFF', '#38BDF8', '#D4AF37', '#10B981'];
+
+      confettiParticles = Array.from({ length: 135 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 7 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        vx: (Math.random() - 0.5) * 2.2,
+        vy: 1.8 + Math.random() * 3.3,
+        angle: Math.random() * Math.PI * 2,
+        vAngle: (Math.random() - 0.5) * 0.14,
+        color: colors[Math.floor(Math.random() * colors.length)],
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of confettiParticles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.angle += p.vAngle;
+
+          if (p.y > canvas.height + 20) {
+            p.y = -20;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < -20) p.x = canvas.width + 20;
+          if (p.x > canvas.width + 20) p.x = -20;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        }
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confetti-canvas');
+      if (canvas) {
+        canvas.style.display = 'none';
+      }
+    }
+
+    /* =======================================================================
+       12. ГОРЯЧИЕ КЛАВИШИ И ИНИЦИАЛИЗАЦИЯ ПРИЛОЖЕНИЯ
+       ======================================================================= */
+    document.addEventListener('keydown', e => {
+      const tag = document.activeElement ? document.activeElement.tagName : '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      if (e.key === 'Escape') {
+        if (!document.getElementById('confirm-modal').classList.contains('hidden')) {
+          closeConfirmModal();
+        } else if (!document.getElementById('teams-manager-modal').classList.contains('hidden')) {
+          closeTeamsManagerModal();
+        }
+        return;
+      }
+
+      // Клавиша Пробел в окне вопроса открывает правильный ответ
+      if (currentQuestion && e.code === 'Space') {
+        e.preventDefault();
+        if (!currentQuestion.answerRevealed) {
+          revealCorrectAnswer();
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (confettiAnimId) {
+        resizeConfettiCanvas();
+      }
+    });
+
+    window.onload = function () {
+      loadState();
+      renderCurrentScreen();
+    };
+  </script>
+<a href="index.html" title="На главную" style="position:fixed;left:14px;bottom:14px;z-index:200;padding:9px 14px;border-radius:12px;background:rgba(7,26,51,.9);border:1.5px solid rgba(245,197,66,.6);color:#F5C542;font:700 14px 'Segoe UI',Arial,sans-serif;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.45)">⌂ Меню</a>
+</body>
+</html>
